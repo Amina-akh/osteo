@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="остеопат в Москве: навигатор сеанса, слоты, матрица форматов, мягкая остеопатия и биодинамика." />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>osteo_vibe · Москва</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="app-body">
+  <canvas id="space-canvas" class="space-canvas" aria-hidden="true"></canvas>
+  <canvas id="atmosphere" class="atmosphere-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <button type="button" class="screen-back" id="screen-back" hidden aria-label="На главную">←</button>
+    <a class="logo logo--vibe" href="#home">osteo_vibe</a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="#wizard">Навигатор</a>
+      <a href="#availability">Слоты</a>
+      <a href="#method">Метод</a>
+      <a href="#matrix">Матрица</a>
+      <a href="#help">Запросы</a>
+      <a href="#prices">Цены</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#blog">Блог</a>
+      <a href="#contacts">Контакты</a>
+      <a href="#booking" class="nav-cta">Запись</a>
+    </nav>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Меню">
+      <span></span><span></span>
+    </button>
+  </header>
+  <div id="mobile-nav" class="mobile-nav" hidden>
+    <a href="#wizard">Навигатор сеанса</a>
+    <a href="#availability">Свободные слоты</a>
+    <a href="#method">О методе</a>
+    <a href="#matrix">Матрица форматов</a>
+    <a href="#help">С чем помогаю</a>
+    <a href="#session">Как проходит приём</a>
+    <a href="#prices">Цены</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#blog">Блог</a>
+    <a href="#contacts">Контакты</a>
+    <a href="#booking" class="nav-cta">Записаться</a>
+  </div>
+
+  <main class="app-main">
+    <section id="home" class="hero section-shell section-shell--hero">
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-orb hero-orb--a"></div>
+        <div class="hero-orb hero-orb--b"></div>
+        <div class="hero-orb hero-orb--c"></div>
+        <div class="hero-ring"></div>
+      </div>
+      <div class="hero-grid hero-grid--vibe">
+        <div class="hero-inner hero-inner--vibe">
+          <p class="eyebrow">Москва · Марина · остеопатия</p>
+          <p class="hero-mark" lang="en">osteo_vibe</p>
+          <p class="lead lead--tight">Остеопатия: это мягкая ручная работа с телом. Специалист ищет, где ткань сжата или ритм сбит, и помогает нервной системе отпустить напряжение без рывков и жёсткого давления. Ниже, слоты, маршрут в WhatsApp и понятные шаги.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#booking">Записаться</a>
+            <a class="btn btn-ghost" href="#wizard">Маршрут</a>
+          </div>
+        </div>
+      </div>
+      <div class="home-orbit-wrap">
+        <p class="home-orbit-label">Дальше</p>
+        <div class="home-orbit" role="navigation" aria-label="Стартовые модули">
+          <a class="home-orbit-card" href="#wizard">
+            <span class="home-orbit-viz" aria-hidden="true"><svg viewBox="0 0 88 56" fill="none"><defs><linearGradient id="hoG1" x1="8" y1="44" x2="76" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M8 44 Q28 12 44 28 T76 20" stroke="url(#hoG1)" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="44" r="4" fill="#38bdf8"/></svg></span>
+            <span class="home-orbit-k">Навигатор</span>
+            <span class="home-orbit-v">Формат и слот в чат</span>
+          </a>
+          <a class="home-orbit-card" href="#availability">
+            <span class="home-orbit-viz" aria-hidden="true"><svg viewBox="0 0 88 56" fill="none"><rect x="10" y="14" width="68" height="34" rx="8" stroke="rgba(125,211,252,0.35)" stroke-width="1.5"/><path d="M22 26h20M22 34h44" stroke="rgba(167,139,250,0.55)" stroke-width="2" stroke-linecap="round"/><circle cx="62" cy="26" r="4" fill="#38bdf8" opacity="0.85"/></svg></span>
+            <span class="home-orbit-k">Слоты</span>
+            <span class="home-orbit-v">Мини-календарь и окна</span>
+          </a>
+          <a class="home-orbit-card" href="#session">
+            <span class="home-orbit-viz" aria-hidden="true"><svg viewBox="0 0 88 56" fill="none"><path d="M14 42V18M14 18l16 8M14 18l-12 6" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="28" r="14" stroke="rgba(56,189,248,0.4)" stroke-width="1.5"/><path d="M46 28h12M52 22v12" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span class="home-orbit-k">Приём</span>
+            <span class="home-orbit-v">Как проходит, шаг за шагом</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="wizard" class="section section-wizard section-shell">
+      <div class="container wizard-wrap">
+        <div class="wizard-intro wizard-intro--vibe">
+          <p class="wizard-kicker">Маршрут в чат</p>
+          <h2>Соберу текст для WhatsApp</h2>
+          <p class="section-intro wizard-intro-short">Не анкета и не диагноз: отметьте, что откликается. После «Готово» навигатор предложит два ближайших формата, выберите карточку и откройте WhatsApp с готовым текстом (без скидок и акций).</p>
+        </div>
+        <div class="wizard-skin" id="wizard-skin">
+          <div class="wizard-orbit wizard-orbit--animate" aria-hidden="true">
+            <svg class="wizard-compass" viewBox="0 0 200 120" fill="none">
+              <defs>
+                <linearGradient id="wcG" x1="0" y1="60" x2="200" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8" stop-opacity="0.5"/><stop offset="0.5" stop-color="#a78bfa" stop-opacity="0.9"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0.4"/></linearGradient>
+              </defs>
+              <circle cx="100" cy="60" r="52" stroke="rgba(125,211,252,0.22)" stroke-width="1.2" class="wizard-compass-outer"/>
+              <g transform="translate(100,60)">
+                <g class="wizard-compass-spin">
+                  <circle cx="0" cy="0" r="38" fill="none" stroke="rgba(167,139,250,0.22)" stroke-width="1" stroke-dasharray="5 9"/>
+                </g>
+              </g>
+              <path d="M100 22v76M64 60h72" stroke="url(#wcG)" stroke-width="1" opacity="0.55" class="wizard-compass-cross"/>
+              <g transform="translate(100,60)">
+                <g class="wizard-compass-needle">
+                  <path d="M0 -30 L3.2 4 L0 8 L-3.2 4 Z" fill="#38bdf8" stroke="#7dd3fc" stroke-width="0.75"/>
+                  <circle cx="0" cy="0" r="5.5" fill="rgba(8,12,22,0.95)" stroke="#a78bfa" stroke-width="1.4"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="wizard-meter" aria-hidden="true"><span class="wizard-meter-fill" id="wizard-meter-fill"></span></div>
+          <div class="wizard-card">
+          <p class="wizard-hint"><span class="wizard-hint-tag">Шаг 1</span> Отметьте, что ближе (можно несколько):</p>
+          <div class="wizard-chips" id="wizard-chips" role="group" aria-label="Запросы">
+            <button type="button" class="chip" data-key="spine">Спина / шея</button>
+            <button type="button" class="chip" data-key="head">Голова / виски</button>
+            <button type="button" class="chip" data-key="stress">Стресс / тревога</button>
+            <button type="button" class="chip" data-key="fatigue">Усталость «в теле»</button>
+            <button type="button" class="chip" data-key="hormone">Цикл / таз</button>
+            <button type="button" class="chip" data-key="first">Первый раз у остеопата</button>
+            <button type="button" class="chip" data-key="repeat">Уже был приём раньше</button>
+          </div>
+          <div class="wizard-actions">
+            <button type="button" class="btn btn-primary" id="wizard-run"><span class="wizard-run-label">Готово</span></button>
+            <button type="button" class="btn btn-text" id="wizard-reset">Сбросить</button>
+          </div>
+          <div class="wizard-result" id="wizard-result" hidden>
+            <div class="wizard-result-glow"></div>
+            <div class="wizard-result-single" id="wizard-result-single">
+              <p class="wizard-result-title" id="wizard-result-title"></p>
+              <p class="wizard-result-text" id="wizard-result-text"></p>
+              <p class="wizard-result-price" id="wizard-result-price"></p>
+              <p class="wizard-result-slot" id="wizard-result-slot"></p>
+            </div>
+            <div class="wizard-result-dual" id="wizard-result-dual" hidden>
+              <p class="wizard-result-pick">Два варианта под ваши отметки. Выберите карточку: обновятся слот и текст для WhatsApp.</p>
+              <div class="wizard-variants" role="group" aria-label="Варианты формата">
+                <button type="button" class="wizard-variant is-selected" id="wizard-variant-0" aria-pressed="true">
+                  <span class="wizard-variant-badge">Вариант 1</span>
+                  <span class="wizard-variant-title" id="wizard-v0-title"></span>
+                  <span class="wizard-variant-text" id="wizard-v0-text"></span>
+                  <span class="wizard-variant-price" id="wizard-v0-price"></span>
+                </button>
+                <button type="button" class="wizard-variant" id="wizard-variant-1" aria-pressed="false">
+                  <span class="wizard-variant-badge">Вариант 2</span>
+                  <span class="wizard-variant-title" id="wizard-v1-title"></span>
+                  <span class="wizard-variant-text" id="wizard-v1-text"></span>
+                  <span class="wizard-variant-price" id="wizard-v1-price"></span>
+                </button>
+              </div>
+              <p class="wizard-variant-note" id="wizard-variant-note"></p>
+            </div>
+            <a class="wizard-wa btn-block" id="wizard-wa" href="#">
+              <span class="wizard-wa-glyph" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.89c0 2.09.55 4.13 1.59 5.94L0 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.33 11.89-11.89a11.82 11.82 0 0 0-3.47-8.43ZM12.06 21.35h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.99 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88Zm5.42-7.05c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.45.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51-.17 0-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.08-.12-.27-.2-.57-.35Z"/></svg>
+              </span>
+              <span class="wizard-wa-copy">
+                <span class="wizard-wa-kicker">Следующий шаг</span>
+                <span class="wizard-wa-msg" id="wizard-wa-msg">Написать в WhatsApp с этим запросом</span>
+              </span>
+              <span class="wizard-wa-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </div>
+          <div class="wizard-suggestion" id="wizard-suggestion" hidden>
+            <p class="wizard-suggestion-label">Идея для первого сообщения</p>
+            <p class="wizard-suggestion-text" id="wizard-suggestion-text"></p>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="availability" class="section section-availability section-shell">
+      <div class="container">
+        <div class="availability-head">
+          <h2>Свободные слоты</h2>
+          <p class="section-intro">Линия времени и карточки окон, как мини-календарь на ползунке. Нажмите время, откроется чат с шаблоном. Подсветка после навигатора подсказывает, с какого слота логичнее начать.</p>
+        </div>
+        <div class="slot-week-bar">
+          <div class="slot-week-mini" id="slot-week-mini" aria-hidden="true"></div>
+          <label class="slot-week-range-label"><span class="slot-week-range-title">Лента недели</span>
+            <input type="range" class="slot-week-range" id="slot-week-range" min="0" max="3" value="0" aria-valuetext="неделя 1 из 4" />
+          </label>
+          <p class="slot-week-hint" id="slot-week-hint">Сдвиньте ползунок, сменятся дни и шаблоны (демо).</p>
+        </div>
+        <div class="slot-stage">
+          <div class="slot-track" aria-hidden="true">
+            <span class="slot-node"></span>
+            <span class="slot-connector"></span>
+            <span class="slot-node"></span>
+            <span class="slot-connector"></span>
+            <span class="slot-node slot-node--pulse"></span>
+          </div>
+          <ul class="slot-chips" id="slot-chips">
+            <li><a class="slot-chip" id="slot-a" data-slot="a" href="https://wa.me/79387824796?text=%D0%94%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%B2%D1%82%2016%3A30%20(%D0%BE%D1%81%D1%82%D0%B5%D0%BE%D0%BF%D0%B0%D1%82%D0%B8%D1%8F)."><span class="slot-day">Вт</span><span class="slot-time">16:30</span></a></li>
+            <li><a class="slot-chip" id="slot-b" data-slot="b" href="https://wa.me/79387824796?text=%D0%94%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%87%D1%82%2011%3A00."><span class="slot-day">Чт</span><span class="slot-time">11:00</span></a></li>
+            <li><a class="slot-chip" id="slot-c" data-slot="c" href="https://wa.me/79387824796?text=%D0%94%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%81%D0%B1%2014%3A00."><span class="slot-day">Сб</span><span class="slot-time">14:00</span></a></li>
+          </ul>
+          <p class="slot-extra"><a href="https://t.me/marina24071">Другой день, в Telegram</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="section section-method section-airy section-shell">
+      <div class="container">
+        <header class="method-header">
+          <h2>О методе</h2>
+          <p class="section-intro method-lead">Три опоры, <strong>целостность</strong>, <strong>ритм</strong>, <strong>безопасный контакт</strong>. Графика ниже, мини-сцены: напряжение в тканях, волны ритма, ощущение в теле между «рывком» и мягкой дугой.</p>
+        </header>
+        <div class="method-pillars">
+          <article class="pillar">
+            <div class="pillar-viz" aria-hidden="true">
+              <svg viewBox="0 0 360 160" class="viz-svg" role="presentation">
+                <defs>
+                  <linearGradient id="m1g" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" /><stop offset="100%" stop-color="#a78bfa" />
+                  </linearGradient>
+                  <filter id="m1blur"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <rect x="12" y="12" width="336" height="136" rx="18" fill="rgba(255,255,255,0.02)" stroke="rgba(125,211,252,0.15)" />
+                <text x="32" y="42" class="viz-label">напряжение в теле</text>
+                <text x="200" y="42" class="viz-label">связность</text>
+                <path d="M28 108 L44 88 L40 118 L62 76 L56 124 L78 70 L72 128 L98 62 L92 132 L122 78 L116 136 L154 84" fill="none" stroke="rgba(148,163,184,0.38)" stroke-width="1.5" filter="url(#m1blur)" />
+                <path d="M28 92 Q52 72 76 92 T124 88 T168 96" fill="none" stroke="rgba(56,189,248,0.15)" stroke-width="1.2" />
+                <path d="M196 102 C236 52 276 52 316 102" fill="none" stroke="url(#m1g)" stroke-width="3.2" stroke-linecap="round" />
+                <circle cx="196" cy="102" r="5" fill="#38bdf8" opacity="0.9"/><circle cx="316" cy="102" r="4" fill="#a78bfa" opacity="0.85"/>
+              </svg>
+            </div>
+            <h3>Остеопатия: целостность, а не «точка боли»</h3>
+            <p>Боль в шее может отражать перегруз цепочки. Смотрим на компенсации и ритм дыхания, без фиксации на одном симптоме.</p>
+            <ul class="pillar-bullets"><li>Диагностика руками без резких тестов.</li><li>Темп под вашу нервную систему.</li></ul>
+          </article>
+          <article class="pillar">
+            <div class="pillar-viz" aria-hidden="true">
+              <svg viewBox="0 0 360 160" class="viz-svg" role="presentation">
+                <defs><linearGradient id="m2g" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#818cf8"/></linearGradient></defs>
+                <rect x="12" y="12" width="336" height="136" rx="18" fill="rgba(255,255,255,0.02)" stroke="rgba(125,211,252,0.15)" />
+                <text x="32" y="42" class="viz-label">ритмы</text>
+                <path d="M28 100 L42 86 L54 98 L68 82" fill="none" stroke="rgba(248,113,113,0.28)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M28 88 Q92 48 156 88 T284 88 T348 84" fill="none" stroke="rgba(148,163,184,0.25)" stroke-width="1.5" />
+                <path d="M28 118 Q100 78 172 118 T316 112" fill="none" stroke="url(#m2g)" stroke-width="2.8" stroke-linecap="round" />
+                <circle cx="172" cy="118" r="6" fill="rgba(56,189,248,0.25)" /><circle cx="316" cy="112" r="4" fill="#a78bfa"/>
+                <text x="32" y="148" class="viz-caption">пауза · микродвижение · интеграция</text>
+              </svg>
+            </div>
+            <h3>Биодинамика: саморегуляция</h3>
+            <p>Больше присутствия, меньше «насилия» над телом: нервная система ловит опору, отпускание идёт глубже.</p>
+            <ul class="pillar-bullets"><li>Для чувствительных и перегруженных ритмом жизни.</li><li>В связке с остеопатической картиной тела.</li></ul>
+          </article>
+          <article class="pillar">
+            <div class="pillar-viz" aria-hidden="true">
+              <svg viewBox="0 0 360 160" class="viz-svg" role="presentation">
+                <defs><linearGradient id="m3g" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f87171"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>
+                <rect x="12" y="12" width="336" height="136" rx="18" fill="rgba(255,255,255,0.02)" stroke="rgba(125,211,252,0.15)" />
+                <text x="32" y="42" class="viz-label">ощущение рывка</text><text x="188" y="42" class="viz-label">дуга в теле</text>
+                <path d="M40 118 L72 52 L104 118 L136 58 L168 118" fill="none" stroke="rgba(248,113,113,0.45)" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M200 118 Q260 38 320 118" fill="none" stroke="url(#m3g)" stroke-width="3" stroke-linecap="round" />
+                <circle cx="200" cy="118" r="5" fill="rgba(56,189,248,0.3)"/><circle cx="320" cy="118" r="4" fill="#38bdf8"/>
+              </svg>
+            </div>
+            <h3>Без «ломания»</h3>
+            <p>Резкий рывок может дать краткий всплеск и новый спазм. Мягкий контакт снижает сторожок, важно при тревоге, головной боли, усталости.</p>
+            <ul class="pillar-bullets"><li>Цель, устойчивость, не «щёлканье».</li><li>Врача не подменяю при показаниях.</li></ul>
+          </article>
+        </div>
+        <div class="method-extra-viz" aria-hidden="true">
+          <svg viewBox="0 0 900 110" class="flow-band" preserveAspectRatio="none">
+            <defs><linearGradient id="bandg" x1="0" x2="1"><stop offset="0" stop-color="rgba(56,189,248,0)"/><stop offset="0.5" stop-color="rgba(56,189,248,0.35)"/><stop offset="1" stop-color="rgba(167,139,250,0)"/></linearGradient></defs>
+            <path d="M0 58 Q220 18 450 58 T900 52" fill="none" stroke="url(#bandg)" stroke-width="3" />
+            <path d="M0 78 Q230 108 460 78 T900 82" fill="none" stroke="rgba(129,140,248,0.2)" stroke-width="1.5" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="help" class="section section-help section-shell">
+      <div class="container">
+        <div class="help-head">
+          <h2>С чем помогаю</h2>
+          <p class="section-intro">Каждый запрос, отдельная «эмблема»: абстрактная форма и свечение, без «странных пиктограмм».</p>
+        </div>
+        <ul class="help-list help-list-asym">
+          <li class="help-item">
+            <span class="help-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs><rect x="22" y="8" width="4" height="32" rx="2" fill="url(#h1)" opacity="0.9"/><circle cx="24" cy="14" r="4" fill="#a78bfa" opacity="0.9"/><circle cx="24" cy="28" r="3.5" fill="#38bdf8" opacity="0.55"/><circle cx="24" cy="38" r="3" fill="#e2e8f0" opacity="0.35"/></svg></span>
+            <span class="help-zone">Спина и шея</span>
+            <span class="help-desc">Скованность, «ком» между лопатками, тяжесть после экрана</span>
+          </li>
+          <li class="help-item">
+            <span class="help-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><radialGradient id="h2"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient></defs><circle cx="24" cy="22" r="14" fill="none" stroke="rgba(125,211,252,0.35)" stroke-width="2"/><circle cx="24" cy="22" r="6" fill="url(#h2)" opacity="0.85"/><ellipse cx="24" cy="36" rx="10" ry="4" fill="rgba(56,189,248,0.15)"/></svg></span>
+            <span class="help-zone">Голова</span>
+            <span class="help-desc">Виски, шея, «гудение» к вечеру</span>
+          </li>
+          <li class="help-item">
+            <span class="help-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 30 Q16 14 24 30 T42 30" fill="none" stroke="rgba(167,139,250,0.5)" stroke-width="2"/><path d="M6 38 Q24 22 42 38" fill="none" stroke="rgba(56,189,248,0.65)" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+            <span class="help-zone">Стресс и тревожность</span>
+            <span class="help-desc">Сжатие в груди, поверхностное дыхание, сложно выключиться</span>
+          </li>
+          <li class="help-item">
+            <span class="help-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="16" width="28" height="18" rx="4" fill="none" stroke="rgba(125,211,252,0.35)" stroke-width="2"/><rect x="14" y="22" width="8" height="8" rx="2" fill="#38bdf8" opacity="0.5"/><rect x="26" y="26" width="8" height="4" rx="1" fill="#a78bfa" opacity="0.55"/></svg></span>
+            <span class="help-zone">Хроническая усталость</span>
+            <span class="help-desc">Тяжесть без явной причины, «батарейка не держит»</span>
+          </li>
+          <li class="help-item">
+            <span class="help-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 8 C12 8 8 20 8 28 C8 38 16 42 24 42 C32 42 40 36 40 28 C40 18 34 8 24 8Z" fill="none" stroke="rgba(167,139,250,0.55)" stroke-width="2"/><circle cx="24" cy="26" r="6" fill="rgba(56,189,248,0.25)"/></svg></span>
+            <span class="help-zone">Гормональные и женские состояния</span>
+            <span class="help-desc">Таз и поясница в контексте цикла, при необходимости вместе с врачом</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="session" class="section section-session section-shell">
+      <div class="container narrow">
+        <h2>Как проходит приём</h2>
+        <p class="section-intro">Вертикальная дорожка с подсветкой, как трек в приложении: шаг за шагом, без визуального шума.</p>
+        <div class="session-track">
+          <article class="session-step session-step--glow">
+            <span class="session-badge">1</span>
+            <div class="session-step-body"><strong>Сбор контекста</strong>, коротко: что беспокоит, как началось, что пробовали.</div>
+          </article>
+          <article class="session-step session-step--glow">
+            <span class="session-badge">2</span>
+            <div class="session-step-body"><strong>Диагностика руками</strong>, мягкий контакт, «слушание» тканей и ритмов.</div>
+          </article>
+          <article class="session-step session-step--glow">
+            <span class="session-badge">3</span>
+            <div class="session-step-body"><strong>Мягкое воздействие</strong>, темп, который нервная система считывает как безопасный.</div>
+          </article>
+          <article class="session-step session-step--glow">
+            <span class="session-badge">4</span>
+            <div class="session-step-body"><strong>Интеграция</strong>, пауза и дыхание, чтобы тело «переварило» отклик.</div>
+          </article>
+          <article class="session-step session-step--glow">
+            <span class="session-badge">5</span>
+            <div class="session-step-body"><strong>Рекомендации</strong>, 2–3 понятных шага на каждый день.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="prices" class="section section-prices section-shell">
+      <div class="container">
+        <h2>Цены</h2>
+        <p class="section-intro honest">Ориентиры по Москве. Итог, после выбора формата; фиксируем до визита.</p>
+        <div class="price-deck">
+          <article class="price-card price-card--tilt"><div class="price-card-glow"></div><span class="price-badge">старт</span><h3>Первичный приём</h3><p class="price-meta">60–90 мин · картина и мягкая работа</p><p class="price-sum">7 000 – 12 000 ₽</p></article>
+          <article class="price-card price-card--tilt"><div class="price-card-glow"></div><span class="price-badge">продолжение</span><h3>Повторный сеанс</h3><p class="price-meta">Если мы знакомы и запрос локальный</p><p class="price-sum">5 000 – 9 000 ₽</p></article>
+          <article class="price-card price-card--tilt"><div class="price-card-glow"></div><span class="price-badge">ритм</span><h3>Биодинамика</h3><p class="price-meta">Нервная система и глубина присутствия</p><p class="price-sum">8 000 – 15 000 ₽</p></article>
+          <article class="price-card price-card--wide price-card--tilt"><div class="price-card-glow"></div><span class="price-badge">курс</span><h3>Пакет 5 сеансов</h3><p class="price-meta">Скидка 10–15% · количество не навязываю</p><p class="price-sum">индивидуально</p></article>
+        </div>
+        <p class="price-note">Матрица ниже помогает увидеть «запрос → формат»; навигатор уточняет старт под вас.</p>
+      </div>
+    </section>
+
+    <section id="matrix" class="section section-matrix section-shell">
+      <div class="container">
+        <h2>Матрица форматов</h2>
+        <p class="section-intro">Общая карта: какой формат чаще уместен под тип запроса. Не догма, финальное решение после диалога и очного контакта. Когда загрузите свою продуктовую матрицу, эту таблицу можно заменить точными строками.</p>
+        <div class="matrix-scroll">
+          <table class="matrix-table">
+            <thead><tr><th>Запрос</th><th>Первичный</th><th>Повтор</th><th>Биодинамика</th></tr></thead>
+            <tbody>
+              <tr><td>Острая боль / много неизвестного</td><td>часто старт</td><td>редко сразу</td><td>по ситуации</td></tr>
+              <tr><td>Локально шея / спина (знакомы)</td><td>если давно не были</td><td>часто</td><td>если много стресса параллельно</td></tr>
+              <tr><td>Стресс, тревога, «батарейка»</td><td>если первый контакт</td><td>иногда</td><td>часто уместно</td></tr>
+              <tr><td>Цикл / таз / поясница</td><td>сбор истории</td><td>поддержка</td><td>для нервной нагрузки</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="section section-reviews section-shell">
+      <div class="container reviews-shell">
+        <div class="reviews-head">
+          <h2>Отзывы</h2>
+          <p class="section-intro">На широком экране фильтр сбоку, на телефоне сверху. Карточки листаются пальцем.</p>
+        </div>
+        <div class="reviews-tabs" role="tablist" aria-label="Фильтр отзывов">
+          <button type="button" class="reviews-tab is-active" role="tab" aria-selected="true" data-review-tab="all">Все</button>
+          <button type="button" class="reviews-tab" role="tab" aria-selected="false" data-review-tab="body">Тело</button>
+          <button type="button" class="reviews-tab" role="tab" aria-selected="false" data-review-tab="head">Голова</button>
+          <button type="button" class="reviews-tab" role="tab" aria-selected="false" data-review-tab="rhythm">Ритм</button>
+        </div>
+        <div class="reviews-grid" role="region" aria-label="Отзывы" id="reviews-grid">
+          <article class="review-card" data-review-cat="body"><div class="review-meta"><span class="review-avatar">А</span><div><span class="review-name">Алина</span><span class="review-loc">Москва</span></div><span class="review-stars" aria-label="5 из 5">★★★★★</span></div><p class="review-quote">«Плечи отпустило, как сняли ремень. Вечером не хотелось только лежать.»</p><span class="review-tag">напряжение</span></article>
+          <article class="review-card" data-review-cat="rhythm"><div class="review-meta"><span class="review-avatar">М</span><div><span class="review-name">Марк</span><span class="review-loc">Москва</span></div><span class="review-stars">★★★★★</span></div><p class="review-quote">«Дышать стало проще, грудь не камень. Сон глубже на следующую ночь.»</p><span class="review-tag">дыхание</span></article>
+          <article class="review-card" data-review-cat="head"><div class="review-meta"><span class="review-avatar">Е</span><div><span class="review-name">Елена</span><span class="review-loc">Москва</span></div><span class="review-stars">★★★★★</span></div><p class="review-quote">«Голова тише к вечеру. Очень тихий контакт, не боялась расслабиться.»</p><span class="review-tag">голова</span></article>
+          <article class="review-card" data-review-cat="rhythm"><div class="review-meta"><span class="review-avatar">К</span><div><span class="review-name">Кирилл</span><span class="review-loc">Москва</span></div><span class="review-stars">★★★★★</span></div><p class="review-quote">«Тело само отпустило то, что держало годами. Без боли.»</p><span class="review-tag">глубина</span></article>
+          <article class="review-card" data-review-cat="body"><div class="review-meta"><span class="review-avatar">О</span><div><span class="review-name">Ольга</span><span class="review-loc">Москва</span></div><span class="review-stars">★★★★★</span></div><p class="review-quote">«Поясница меньше «ловит» при ходьбе. Понятно про цену и шаги.»</p><span class="review-tag">ясность</span></article>
+          <article class="review-card" data-review-cat="body"><div class="review-meta"><span class="review-avatar">Д</span><div><span class="review-name">Дмитрий</span><span class="review-loc">Москва</span></div><span class="review-stars">★★★★★</span></div><p class="review-quote">«После смены сидел «каменный». К вечеру спина мягче, голова не гудит.»</p><span class="review-tag">смены</span></article>
+          <article class="review-card" data-review-cat="head"><div class="review-meta"><span class="review-avatar">С</span><div><span class="review-name">Светлана</span><span class="review-loc">Москва</span></div><span class="review-stars">★★★★★</span></div><p class="review-quote">«Виски отпустило без резких движений. Спокойно объяснили, что происходит.»</p><span class="review-tag">виски</span></article>
+          <article class="review-card" data-review-cat="rhythm"><div class="review-meta"><span class="review-avatar">Н</span><div><span class="review-name">Ника</span><span class="review-loc">Москва</span></div><span class="review-stars">★★★★★</span></div><p class="review-quote">«Чувствую себя «собраннее». Меньше скачков тревоги в течение дня.»</p><span class="review-tag">нервы</span></article>
+          <article class="review-card" data-review-cat="body"><div class="review-meta"><span class="review-avatar">Р</span><div><span class="review-name">Артём</span><span class="review-loc">Москва</span></div><span class="review-stars">★★★★★</span></div><p class="review-quote">«Шея после ноутбука перестала «резать». Вернулся к тренировкам аккуратнее.»</p><span class="review-tag">шея</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog" class="section section-blog section-shell">
+      <div class="container">
+        <h2>Блог</h2>
+        <p class="section-intro">Девять текстов на отдельных страницах. Список компактный: откройте стрелкой, читайте в своём темпе.</p>
+        <div class="blog-feed" role="list">
+          <a class="blog-row" role="listitem" href="articles/not-healing.html"><span class="blog-row-num">01</span><span class="blog-row-mid"><span class="blog-row-title">Почему тело не восстанавливается, даже если вы лечитесь</span><span class="blog-row-meta">системно · 6 мин</span></span><span class="blog-row-go" aria-hidden="true">→</span></a>
+          <a class="blog-row" role="listitem" href="articles/stress-body.html"><span class="blog-row-num">02</span><span class="blog-row-mid"><span class="blog-row-title">Стресс в теле: маркеры</span><span class="blog-row-meta">стресс · 5 мин</span></span><span class="blog-row-go" aria-hidden="true">→</span></a>
+          <a class="blog-row" role="listitem" href="articles/crack-back.html"><span class="blog-row-num">03</span><span class="blog-row-mid"><span class="blog-row-title">Хруст в спине, не решение</span><span class="blog-row-meta">мифы · 4 мин</span></span><span class="blog-row-go" aria-hidden="true">→</span></a>
+          <a class="blog-row" role="listitem" href="articles/soft-safe.html"><span class="blog-row-num">04</span><span class="blog-row-mid"><span class="blog-row-title">Мягкие техники и безопасность</span><span class="blog-row-meta">безопасность · 5 мин</span></span><span class="blog-row-go" aria-hidden="true">→</span></a>
+          <a class="blog-row" role="listitem" href="articles/fatigue-rest.html"><span class="blog-row-num">05</span><span class="blog-row-mid"><span class="blog-row-title">Усталость не уходит после отдыха</span><span class="blog-row-meta">усталость · 5 мин</span></span><span class="blog-row-go" aria-hidden="true">→</span></a>
+          <a class="blog-row" role="listitem" href="articles/five-signs.html"><span class="blog-row-num">06</span><span class="blog-row-mid"><span class="blog-row-title">5 сигналов, что пора к остеопату</span><span class="blog-row-meta">ориентиры · 4 мин</span></span><span class="blog-row-go" aria-hidden="true">→</span></a>
+          <a class="blog-row" role="listitem" href="articles/tension-body.html"><span class="blog-row-num">07</span><span class="blog-row-mid"><span class="blog-row-title">Как понять, что тело в постоянном напряжении</span><span class="blog-row-meta">напряжение · 5 мин</span></span><span class="blog-row-go" aria-hidden="true">→</span></a>
+          <a class="blog-row" role="listitem" href="articles/hormones-cycle.html"><span class="blog-row-num">08</span><span class="blog-row-mid"><span class="blog-row-title">Цикл и таз: что может чувствоваться в теле</span><span class="blog-row-meta">женское · 6 мин</span></span><span class="blog-row-go" aria-hidden="true">→</span></a>
+          <a class="blog-row blog-row--accent" role="listitem" href="articles/breath-window.html"><span class="blog-row-num">09</span><span class="blog-row-mid"><span class="blog-row-title">Окно дыхания: 60 секунд до приёма</span><span class="blog-row-meta">практика · 3 мин</span></span><span class="blog-row-go" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="section section-booking section-shell">
+      <div class="container narrow">
+        <h2>Запись</h2>
+        <p class="section-intro">Два поля и WhatsApp, или мессенджеры напрямую.</p>
+        <form class="booking-form" id="booking-form" action="#" method="post">
+          <label class="field"><span>Имя</span><input type="text" name="name" autocomplete="given-name" required placeholder="Как обращаться" /></label>
+          <label class="field"><span>Телефон или @username</span><input type="text" name="contact" autocomplete="tel" required placeholder="+7 … / Telegram" /></label>
+          <label class="field field-full"><span>Комментарий <span class="optional">необязательно</span></span><textarea name="message" rows="3" placeholder="Слот, запрос, вопросы"></textarea></label>
+          <div class="form-actions"><button type="submit" class="btn btn-primary">В WhatsApp</button></div>
+          <p class="form-alt">Прямые каналы:</p>
+          <div class="messengers">
+            <a class="btn btn-wa" href="https://wa.me/79387824796" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-tg" href="https://t.me/marina24071" target="_blank" rel="noopener noreferrer">Telegram</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="contacts" class="section section-contacts section-shell">
+      <div class="container">
+        <h2>Контакты</h2>
+        <div class="contacts-grid">
+          <div class="contacts-info">
+            <p><strong>Город:</strong> Москва <span class="muted">· адрес при подтверждении</span></p>
+            <p><strong>График:</strong> пн–сб, 10:00–20:00 <span class="muted">· вс, по договорённости</span></p>
+            <p><strong>Связь:</strong><br /><a href="tel:+79387824796">+7 938 782 47 96</a> · <a href="https://wa.me/79387824796">WhatsApp</a> · <a href="https://t.me/marina24071">@marina24071</a></p>
+          </div>
+          <div class="map-wrap">
+            <iframe title="Карта, Москва" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=37.55%2C55.72%2C37.68%2C55.78&amp;layer=mapnik" class="map-frame"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-mark" lang="en">osteo_vibe</span><span class="footer-city">москва</span>
+      <a href="#booking">Запись</a>
+    </div>
+  </footer>
+
+  <nav class="app-dock" aria-label="Нижняя навигация">
+    <a class="dock-link" href="#home" data-dock>
+      <span class="dock-glyph" aria-hidden="true"><svg class="dock-ico" viewBox="0 0 24 24" fill="none"><path d="M4.5 10.2 12 4.8l7.5 5.4V19a1.2 1.2 0 0 1-1.2 1.2H5.7A1.2 1.2 0 0 1 4.5 19V10.2Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/><path d="M9.5 20.2v-6h5v6" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Главная</span>
+    </a>
+    <a class="dock-link" href="#wizard" data-dock>
+      <span class="dock-glyph" aria-hidden="true"><svg class="dock-ico" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5" opacity="0.35"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.65"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/><path d="M6.4 6.4 8 8M16 16l1.6 1.6M17.6 6.4 16 8M8 16 6.4 17.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/></svg></span>
+      <span>Навигатор</span>
+    </a>
+    <a class="dock-link dock-fab" href="#booking" data-dock>
+      <span class="dock-fab-btn" aria-hidden="true"><svg class="dock-ico dock-ico--fab" viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="14" rx="4.5" stroke="currentColor" stroke-width="1.75"/><path d="M12 8.2v7.6M8.2 12h7.6" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/></svg></span>
+      <span>Запись</span>
+    </a>
+    <a class="dock-link" href="#availability" data-dock>
+      <span class="dock-glyph" aria-hidden="true"><svg class="dock-ico" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="17" height="16" rx="2.8" stroke="currentColor" stroke-width="1.65"/><path d="M3.5 9h17" stroke="currentColor" stroke-width="1.65"/><path d="M8 2.8v3.2M16 2.8v3.2" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/><path d="M7 13h2M11.5 13h2M16 13h2M7 16.5h2M11.5 16.5h2" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" opacity="0.55"/></svg></span>
+      <span>Слоты</span>
+    </a>
+    <a class="dock-link" href="#prices" data-dock>
+      <span class="dock-glyph" aria-hidden="true"><svg class="dock-ico" viewBox="0 0 24 24" fill="none"><path d="M5 7.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17V9A1.5 1.5 0 0 1 5 7.5Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/><path d="M3.5 11h17" stroke="currentColor" stroke-width="1.65" opacity="0.5"/><circle cx="16.5" cy="14.5" r="2" fill="currentColor" stroke="none" opacity="0.85"/><path d="M8 14.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.35"/></svg></span>
+      <span>Цены</span>
+    </a>
+  </nav>
+
+  <script src="js/space-canvas.js" defer></script>
+  <script src="js/atmosphere.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/app-screens.js" defer></script>
+</body>
+</html>
