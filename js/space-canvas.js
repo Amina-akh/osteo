@@ -37,7 +37,8 @@
         parallax: 0.035 + Math.random() * 0.09,
         sp: 0.3 + Math.random() * 0.45,
         phase: Math.random() * Math.PI * 2,
-        hue: 195 + Math.random() * 75,
+        // warm organic hues (beige/rose), avoid cold "medical" blues
+        hue: 18 + Math.random() * 28,
       });
     }
     for (var j = 0; j < 3; j++) {
@@ -57,9 +58,9 @@
     var x = b.x + Math.sin(t * b.sp + b.phase) * 48 + sx;
     var y = b.y + Math.cos(t * b.sp * 0.85 + b.phase * 0.5) * 36 + scroll * b.parallax * 0.28;
     var g = ctx.createRadialGradient(x, y, 0, x, y, b.r);
-    g.addColorStop(0, "hsla(" + b.hue + ", 70%, 62%, 0.22)");
-    g.addColorStop(0.42, "hsla(" + (b.hue + 25) + ", 55%, 45%, 0.08)");
-    g.addColorStop(1, "hsla(230, 40%, 8%, 0)");
+    g.addColorStop(0, "hsla(" + b.hue + ", 78%, 70%, 0.18)");
+    g.addColorStop(0.42, "hsla(" + (b.hue + 14) + ", 60%, 58%, 0.07)");
+    g.addColorStop(1, "hsla(35, 35%, 98%, 0)");
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.arc(x, y, b.r, 0, Math.PI * 2);
@@ -74,8 +75,8 @@
       if (x === -40) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = "rgba(56, 189, 248," + r.alpha + ")";
-    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = "rgba(151, 99, 82," + r.alpha + ")";
+    ctx.lineWidth = 1.1;
     ctx.stroke();
   }
 

@@ -67,7 +67,7 @@
       if (p.y > h + 8) p.y = -8;
       var flicker = 0.68 + 0.32 * Math.sin(t * 2 + p.tw);
       ctx.beginPath();
-      ctx.fillStyle = "rgba(125, 211, 252," + (p.a * flicker) + ")";
+      ctx.fillStyle = "rgba(227, 106, 69," + (p.a * flicker) + ")";
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
     }

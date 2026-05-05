@@ -4,7 +4,7 @@
   "description": "Остеопатия и биодинамика в Москве. Навигатор, слоты, матрица, блог.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#070b14",
-  "theme_color": "#070b14",
+  "background_color": "#fff8f2",
+  "theme_color": "#fff8f2",
   "lang": "ru"
 }
