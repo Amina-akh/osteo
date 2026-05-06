@@ -1,10 +1,10 @@
 {
   "name": "osteo_vibe · Москва",
   "short_name": "osteo_vibe",
-  "description": "Остеопатия и биодинамика в Москве. Навигатор, слоты, матрица, блог.",
+  "description": "Остеопатия и биодинамика в Москве. Навигатор, окна записи, матрица, блог.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#fff8f2",
-  "theme_color": "#fff8f2",
+  "background_color": "#f0f4f1",
+  "theme_color": "#f0f4f1",
   "lang": "ru"
 }
