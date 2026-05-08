@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280" fill="none">
+  <defs>
+    <linearGradient id="g1" x1="80" y1="220" x2="640" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="rgba(40,36,32,0.16)"/>
+      <stop offset="0.5" stop-color="rgba(212,32,40,0.38)"/>
+      <stop offset="1" stop-color="rgba(255,255,255,0.55)"/>
+    </linearGradient>
+    <radialGradient id="hot" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(520 160) rotate(120) scale(240 180)">
+      <stop stop-color="rgba(212,32,40,0.18)"/>
+      <stop offset="1" stop-color="rgba(212,32,40,0)"/>
+    </radialGradient>
+    <filter id="blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="688" height="248" rx="26" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.55)"/>
+  <rect x="16" y="16" width="688" height="248" rx="26" fill="url(#hot)"/>
+  <path d="M92 82 Q168 132 244 92 T396 98 T628 170" stroke="url(#g1)" stroke-width="3.2" stroke-linecap="round" filter="url(#blur)"/>
+  <path d="M96 100 Q170 150 246 110 T398 116 T624 186" stroke="rgba(40,36,32,0.14)" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="74" y="168" width="190" height="56" rx="18" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.45)"/>
+  <path d="M96 196h148" stroke="rgba(40,36,32,0.22)" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="396" cy="98" r="8" fill="rgba(212,32,40,0.28)"/>
+  <circle cx="628" cy="170" r="9" fill="rgba(212,32,40,0.32)"/>
+</svg>

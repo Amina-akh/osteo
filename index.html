@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description" content="остеопат в Москве: навигатор сеанса, окна для записи, матрица форматов, мягкая остеопатия и биодинамика." />
-  <meta name="theme-color" content="#f0f4f1" />
+  <meta name="theme-color" content="#faf7f1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>osteo_vibe · Москва</title>
@@ -13,10 +13,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/glass-ui.css" />
 </head>
 <body class="app-body">
   <canvas id="space-canvas" class="space-canvas" aria-hidden="true"></canvas>
   <canvas id="atmosphere" class="atmosphere-canvas" aria-hidden="true"></canvas>
+  <div class="liquid-backdrop" aria-hidden="true">
+    <span class="liquid-blob liquid-blob--1"></span>
+    <span class="liquid-blob liquid-blob--2"></span>
+    <span class="liquid-blob liquid-blob--3"></span>
+  </div>
 
   <header class="site-header">
     <button type="button" class="screen-back" id="screen-back" hidden aria-label="На главную">←</button>
@@ -54,37 +60,69 @@
   <main class="app-main">
     <section id="home" class="hero section-shell section-shell--hero">
       <div class="hero-visual" aria-hidden="true">
+        <canvas id="hero-3d" class="hero-3d" aria-hidden="true"></canvas>
         <div class="hero-orb hero-orb--a"></div>
         <div class="hero-orb hero-orb--b"></div>
         <div class="hero-orb hero-orb--c"></div>
         <div class="hero-ring"></div>
       </div>
-      <div class="hero-grid hero-grid--vibe">
+      <div class="hero-grid hero-grid--vibe hero-grid--glass-desktop">
         <div class="hero-inner hero-inner--vibe">
           <p class="eyebrow">Москва · Марина · остеопатия</p>
-          <p class="hero-mark" lang="en">osteo_vibe</p>
-          <p class="lead lead--tight">Остеопатия: это мягкая ручная работа с телом. Специалист ищет, где ткань сжата или ритм сбит, и помогает нервной системе отпустить напряжение без рывков и жёсткого давления. Ниже — когда можно записаться, маршрут в WhatsApp и понятные шаги.</p>
+          <h1 class="display-stack">
+            <span class="display-line"><span class="display-accent">ТЕЛО</span></span>
+            <span class="display-line">отпускает</span>
+            <span class="display-line"><span class="display-accent">КОГДА</span> безопасно</span>
+          </h1>
+          <p class="hero-mark hero-mark--secondary" lang="en">osteo_vibe · мягкий контакт и ясные шаги.</p>
+          <p class="lead lead--tight">Остеопатия: это мягкая ручная работа с телом. Специалист ищет, где ткань сжата или ритм сбит, и помогает нервной системе отпустить напряжение без рывков и жёсткого давления. Ниже – когда можно записаться, маршрут в WhatsApp и понятные шаги.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#booking">Записаться</a>
             <a class="btn btn-ghost" href="#wizard">Маршрут</a>
           </div>
         </div>
+        <div class="hero-aside">
+          <svg class="hero-spine" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 340" fill="none" aria-hidden="true">
+            <defs>
+              <filter id="hero-node-glow" x="-120%" y="-120%" width="340%" height="340%">
+                <feGaussianBlur stdDeviation="3.2" result="b" />
+                <feMerge>
+                  <feMergeNode in="b" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <path opacity="0.22" stroke="rgba(32,26,22,0.35)" stroke-width="1.1" d="M48 310c62-118 94-226 132-294" stroke-linecap="round" />
+            <path opacity="0.42" stroke="rgba(212,32,40,0.18)" stroke-width="1.25" d="M126 306c46-164 74-276 92-294" stroke-linecap="round" />
+            <path stroke="rgba(32,26,22,0.38)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" d="M108 32c34 48 54 148 76 294" />
+            <circle cx="110" cy="46" r="4.2" fill="#d42028" filter="url(#hero-node-glow)" opacity="0.95" />
+            <circle cx="128" cy="118" r="3.8" fill="#d42028" filter="url(#hero-node-glow)" opacity="0.88" />
+            <circle cx="116" cy="192" r="3.8" fill="#d42028" filter="url(#hero-node-glow)" opacity="0.82" />
+            <circle cx="132" cy="268" r="4.2" fill="#d42028" filter="url(#hero-node-glow)" opacity="0.75" />
+            <ellipse cx="110" cy="312" rx="36" ry="12" stroke="rgba(255,255,255,0.35)" stroke-width="1" fill="rgba(255,255,255,0.08)" opacity="0.9" />
+          </svg>
+        </div>
       </div>
       <div class="home-orbit-wrap">
         <p class="home-orbit-label">Дальше</p>
+        <div class="micro-illus-row" aria-hidden="true">
+          <img class="micro-illus" src="assets/illus/flow-01.svg" alt="" loading="lazy" />
+          <img class="micro-illus" src="assets/illus/flow-02.svg" alt="" loading="lazy" />
+          <img class="micro-illus" src="assets/illus/flow-03.svg" alt="" loading="lazy" />
+        </div>
         <div class="home-orbit" role="navigation" aria-label="Стартовые модули">
           <a class="home-orbit-card" href="#wizard">
-            <span class="home-orbit-viz" aria-hidden="true"><svg viewBox="0 0 88 56" fill="none"><defs><linearGradient id="hoG1" x1="8" y1="44" x2="76" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#7eb8a5"/><stop offset="1" stop-color="#2f5c4e"/></linearGradient></defs><path d="M8 44 Q28 12 44 28 T76 20" stroke="url(#hoG1)" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="44" r="4" fill="#4d8c77"/></svg></span>
+            <span class="home-orbit-viz" aria-hidden="true"><svg viewBox="0 0 88 56" fill="none"><defs><linearGradient id="hoG1" x1="8" y1="44" x2="76" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="rgba(212,32,40,0.55)"/><stop offset="1" stop-color="rgba(212,32,40,0.12)"/></linearGradient></defs><path d="M8 44 Q28 12 44 28 T76 20" stroke="url(#hoG1)" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="44" r="4" fill="rgba(212,32,40,0.55)"/></svg></span>
             <span class="home-orbit-k">Навигатор</span>
             <span class="home-orbit-v">Формат и время в чат</span>
           </a>
           <a class="home-orbit-card" href="#availability">
-            <span class="home-orbit-viz" aria-hidden="true"><svg viewBox="0 0 88 56" fill="none"><rect x="10" y="14" width="68" height="34" rx="8" stroke="rgba(47,92,78,0.28)" stroke-width="1.5"/><path d="M22 26h20M22 34h44" stroke="rgba(77,140,119,0.65)" stroke-width="2" stroke-linecap="round"/><circle cx="62" cy="26" r="4" fill="#4d8c77" opacity="0.9"/></svg></span>
+            <span class="home-orbit-viz" aria-hidden="true"><svg viewBox="0 0 88 56" fill="none"><rect x="10" y="14" width="68" height="34" rx="8" stroke="rgba(40,36,32,0.22)" stroke-width="1.5"/><path d="M22 26h20M22 34h44" stroke="rgba(40,36,32,0.28)" stroke-width="2" stroke-linecap="round"/><circle cx="62" cy="26" r="4" fill="rgba(212,32,40,0.55)" opacity="0.9"/></svg></span>
             <span class="home-orbit-k">Время</span>
             <span class="home-orbit-v">Мини-календарь и окна</span>
           </a>
           <a class="home-orbit-card" href="#session">
-            <span class="home-orbit-viz" aria-hidden="true"><svg viewBox="0 0 88 56" fill="none"><path d="M14 42V18M14 18l16 8M14 18l-12 6" stroke="#5a8f7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="28" r="14" stroke="rgba(47,92,78,0.35)" stroke-width="1.5"/><path d="M46 28h12M52 22v12" stroke="#4d8c77" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span class="home-orbit-viz" aria-hidden="true"><svg viewBox="0 0 88 56" fill="none"><path d="M14 42V18M14 18l16 8M14 18l-12 6" stroke="rgba(40,36,32,0.28)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="28" r="14" stroke="rgba(40,36,32,0.22)" stroke-width="1.5"/><path d="M46 28h12M52 22v12" stroke="rgba(212,32,40,0.55)" stroke-width="2" stroke-linecap="round"/></svg></span>
             <span class="home-orbit-k">Приём</span>
             <span class="home-orbit-v">Как проходит, шаг за шагом</span>
           </a>
@@ -103,19 +141,19 @@
           <div class="wizard-orbit wizard-orbit--animate" aria-hidden="true">
             <svg class="wizard-compass" viewBox="0 0 200 120" fill="none">
               <defs>
-                <linearGradient id="wcG" x1="0" y1="60" x2="200" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#7eb8a5" stop-opacity="0.45"/><stop offset="0.5" stop-color="#2f5c4e" stop-opacity="0.75"/><stop offset="1" stop-color="#5a8f7c" stop-opacity="0.4"/></linearGradient>
+                <linearGradient id="wcG" x1="0" y1="60" x2="200" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="rgba(212,32,40,0.25)"/><stop offset="0.5" stop-color="rgba(212,32,40,0.55)"/><stop offset="1" stop-color="rgba(40,36,32,0.18)"/></linearGradient>
               </defs>
-              <circle cx="100" cy="60" r="52" stroke="rgba(47,92,78,0.18)" stroke-width="1.2" class="wizard-compass-outer"/>
+              <circle cx="100" cy="60" r="52" stroke="rgba(255,255,255,0.35)" stroke-width="1.2" class="wizard-compass-outer"/>
               <g transform="translate(100,60)">
                 <g class="wizard-compass-spin">
-                  <circle cx="0" cy="0" r="38" fill="none" stroke="rgba(77,140,119,0.28)" stroke-width="1" stroke-dasharray="5 9"/>
+                  <circle cx="0" cy="0" r="38" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-dasharray="5 9"/>
                 </g>
               </g>
               <path d="M100 22v76M64 60h72" stroke="url(#wcG)" stroke-width="1" opacity="0.55" class="wizard-compass-cross"/>
               <g transform="translate(100,60)">
                 <g class="wizard-compass-needle">
-                  <path d="M0 -30 L3.2 4 L0 8 L-3.2 4 Z" fill="#4d8c77" stroke="#7eb8a5" stroke-width="0.75"/>
-                  <circle cx="0" cy="0" r="5.5" fill="rgba(20,32,28,0.92)" stroke="#5a8f7c" stroke-width="1.4"/>
+                  <path d="M0 -30 L3.2 4 L0 8 L-3.2 4 Z" fill="#d42028" stroke="rgba(255,255,255,0.55)" stroke-width="0.75"/>
+                  <circle cx="0" cy="0" r="5.5" fill="rgba(255,255,255,0.38)" stroke="rgba(255,255,255,0.55)" stroke-width="1.4"/>
                 </g>
               </g>
             </svg>
@@ -186,7 +224,7 @@
       <div class="container">
         <div class="availability-head">
           <h2>Свободное время</h2>
-          <p class="section-intro">Линия времени и карточки окон записи — как мини-календарь на ползунке. Нажмите время — откроется чат с шаблоном. Подсветка после навигатора подсказывает, с какого окна логичнее начать.</p>
+          <p class="section-intro">Линия времени и карточки окон записи – как мини-календарь на ползунке. Нажмите время – откроется чат с шаблоном. Подсветка после навигатора подсказывает, с какого окна логичнее начать.</p>
         </div>
         <div class="slot-week-bar">
           <div class="slot-week-mini" id="slot-week-mini" aria-hidden="true"></div>
@@ -219,23 +257,76 @@
           <h2>О методе</h2>
           <p class="section-intro method-lead">Три опоры, <strong>целостность</strong>, <strong>ритм</strong>, <strong>безопасный контакт</strong>. Графика ниже, мини-сцены: напряжение в тканях, волны ритма, ощущение в теле между «рывком» и мягкой дугой.</p>
         </header>
+        <div class="glass-plates" aria-hidden="true">
+          <div class="glass-plate">
+            <div class="glass-plate-title"><span class="accent-hot">ОСАНКА</span> – это физика нагрузки</div>
+            <svg class="glass-plate-art" viewBox="0 0 520 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
+              <defs>
+                <linearGradient id="gp_line" x1="40" y1="40" x2="480" y2="220" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="rgba(255,255,255,0.9)"/>
+                  <stop offset="1" stop-color="rgba(255,255,255,0.35)"/>
+                </linearGradient>
+                <radialGradient id="gp_glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(420 72) rotate(120) scale(170 140)">
+                  <stop stop-color="rgba(212,32,40,0.12)"/>
+                  <stop offset="1" stop-color="rgba(212,32,40,0)"/>
+                </radialGradient>
+              </defs>
+              <rect x="18" y="18" width="484" height="224" rx="26" stroke="rgba(255,255,255,0.55)" stroke-width="1.2" fill="rgba(255,255,255,0.18)"/>
+              <rect x="18" y="18" width="484" height="224" rx="26" fill="url(#gp_glow)"/>
+              <path d="M70 206C108 156 130 122 160 88C190 54 222 40 256 46C296 54 326 90 344 126C362 162 388 186 440 204" stroke="url(#gp_line)" stroke-width="1.25" opacity="0.85"/>
+              <path d="M318 70c22 20 30 46 30 76c0 40-18 70-42 92" stroke="rgba(212,32,40,0.55)" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+              <circle cx="342" cy="124" r="4.6" fill="#d42028" opacity="0.9"/>
+              <circle cx="330" cy="156" r="4.2" fill="#d42028" opacity="0.72"/>
+              <path d="M92 170h140" stroke="rgba(40,36,32,0.28)" stroke-width="1" stroke-linecap="round"/>
+              <path d="M92 188h112" stroke="rgba(40,36,32,0.22)" stroke-width="1" stroke-linecap="round"/>
+              <rect x="84" y="96" width="184" height="54" rx="18" stroke="rgba(255,255,255,0.45)" fill="rgba(255,255,255,0.14)"/>
+              <path d="M110 120h126" stroke="rgba(40,36,32,0.22)" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="glass-plate">
+            <div class="glass-plate-title"><span class="accent-hot">ВОССТАНОВЛЕНИЕ</span> – настройка режима</div>
+            <svg class="glass-plate-art" viewBox="0 0 520 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
+              <defs>
+                <radialGradient id="gp2_glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(92 92) rotate(140) scale(200 160)">
+                  <stop stop-color="rgba(255,255,255,0.65)"/>
+                  <stop offset="1" stop-color="rgba(255,255,255,0)"/>
+                </radialGradient>
+              </defs>
+              <rect x="18" y="18" width="484" height="224" rx="26" stroke="rgba(255,255,255,0.55)" stroke-width="1.2" fill="rgba(255,255,255,0.18)"/>
+              <rect x="18" y="18" width="484" height="224" rx="26" fill="url(#gp2_glow)"/>
+              <g opacity="0.85">
+                <rect x="64" y="74" width="54" height="54" rx="18" fill="rgba(255,255,255,0.24)" stroke="rgba(255,255,255,0.52)"/>
+                <path d="M82 102c10-14 22-14 32 0" stroke="rgba(40,36,32,0.28)" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="112" cy="94" r="2.4" fill="#d42028" opacity="0.75"/>
+                <rect x="64" y="140" width="54" height="54" rx="18" fill="rgba(255,255,255,0.24)" stroke="rgba(255,255,255,0.52)"/>
+                <path d="M80 166h22" stroke="rgba(40,36,32,0.24)" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M80 174h30" stroke="rgba(40,36,32,0.18)" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+              <path d="M156 108h292" stroke="rgba(40,36,32,0.2)" stroke-width="1" stroke-linecap="round"/>
+              <path d="M156 174h252" stroke="rgba(40,36,32,0.16)" stroke-width="1" stroke-linecap="round"/>
+              <rect x="316" y="130" width="152" height="80" rx="24" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.45)"/>
+              <path d="M346 170c20-18 44-18 64 0" stroke="rgba(212,32,40,0.45)" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="410" cy="170" r="4.4" fill="#d42028" opacity="0.65"/>
+            </svg>
+          </div>
+        </div>
         <div class="method-pillars">
           <article class="pillar">
             <div class="pillar-viz" aria-hidden="true">
               <svg viewBox="0 0 360 160" class="viz-svg" role="presentation">
                 <defs>
                   <linearGradient id="m1g" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#4d8c77" /><stop offset="100%" stop-color="#5a8f7c" />
+                    <stop offset="0%" stop-color="rgba(212,32,40,0.45)" /><stop offset="100%" stop-color="rgba(212,32,40,0.12)" />
                   </linearGradient>
                   <filter id="m1blur"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
                 </defs>
-                <rect x="12" y="12" width="336" height="136" rx="18" fill="rgba(255,255,255,0.02)" stroke="rgba(47,92,78,0.15)" />
+                <rect x="12" y="12" width="336" height="136" rx="18" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.28)" />
                 <text x="32" y="42" class="viz-label">напряжение в теле</text>
                 <text x="200" y="42" class="viz-label">связность</text>
                 <path d="M28 108 L44 88 L40 118 L62 76 L56 124 L78 70 L72 128 L98 62 L92 132 L122 78 L116 136 L154 84" fill="none" stroke="rgba(110,128,122,0.38)" stroke-width="1.5" filter="url(#m1blur)" />
-                <path d="M28 92 Q52 72 76 92 T124 88 T168 96" fill="none" stroke="rgba(77,140,119,0.15)" stroke-width="1.2" />
+                <path d="M28 92 Q52 72 76 92 T124 88 T168 96" fill="none" stroke="rgba(212,32,40,0.14)" stroke-width="1.2" />
                 <path d="M196 102 C236 52 276 52 316 102" fill="none" stroke="url(#m1g)" stroke-width="3.2" stroke-linecap="round" />
-                <circle cx="196" cy="102" r="5" fill="#4d8c77" opacity="0.9"/><circle cx="316" cy="102" r="4" fill="#5a8f7c" opacity="0.85"/>
+                <circle cx="196" cy="102" r="5" fill="#d42028" opacity="0.72"/><circle cx="316" cy="102" r="4" fill="#d42028" opacity="0.55"/>
               </svg>
             </div>
             <h3>Остеопатия: целостность, а не «точка боли»</h3>
@@ -245,13 +336,13 @@
           <article class="pillar">
             <div class="pillar-viz" aria-hidden="true">
               <svg viewBox="0 0 360 160" class="viz-svg" role="presentation">
-                <defs><linearGradient id="m2g" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#7eb8a5"/><stop offset="100%" stop-color="#3d6d5b"/></linearGradient></defs>
-                <rect x="12" y="12" width="336" height="136" rx="18" fill="rgba(255,255,255,0.02)" stroke="rgba(47,92,78,0.15)" />
+                <defs><linearGradient id="m2g" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="rgba(212,32,40,0.28)"/><stop offset="100%" stop-color="rgba(212,32,40,0.1)"/></linearGradient></defs>
+                <rect x="12" y="12" width="336" height="136" rx="18" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.28)" />
                 <text x="32" y="42" class="viz-label">ритмы</text>
                 <path d="M28 100 L42 86 L54 98 L68 82" fill="none" stroke="rgba(176,112,98,0.28)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                 <path d="M28 88 Q92 48 156 88 T284 88 T348 84" fill="none" stroke="rgba(110,128,122,0.25)" stroke-width="1.5" />
                 <path d="M28 118 Q100 78 172 118 T316 112" fill="none" stroke="url(#m2g)" stroke-width="2.8" stroke-linecap="round" />
-                <circle cx="172" cy="118" r="6" fill="rgba(77,140,119,0.25)" /><circle cx="316" cy="112" r="4" fill="#5a8f7c"/>
+                <circle cx="172" cy="118" r="6" fill="rgba(212,32,40,0.14)" /><circle cx="316" cy="112" r="4" fill="#d42028" opacity="0.55"/>
                 <text x="32" y="148" class="viz-caption">пауза · микродвижение · интеграция</text>
               </svg>
             </div>
@@ -262,12 +353,12 @@
           <article class="pillar">
             <div class="pillar-viz" aria-hidden="true">
               <svg viewBox="0 0 360 160" class="viz-svg" role="presentation">
-                <defs><linearGradient id="m3g" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#9e6b60"/><stop offset="100%" stop-color="#4d8c77"/></linearGradient></defs>
-                <rect x="12" y="12" width="336" height="136" rx="18" fill="rgba(255,255,255,0.02)" stroke="rgba(47,92,78,0.15)" />
+                <defs><linearGradient id="m3g" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#9e6b60"/><stop offset="100%" stop-color="rgba(212,32,40,0.28)"/></linearGradient></defs>
+                <rect x="12" y="12" width="336" height="136" rx="18" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.28)" />
                 <text x="32" y="42" class="viz-label">ощущение рывка</text><text x="188" y="42" class="viz-label">дуга в теле</text>
                 <path d="M40 118 L72 52 L104 118 L136 58 L168 118" fill="none" stroke="rgba(176,112,98,0.45)" stroke-width="2.2" stroke-linejoin="round" />
                 <path d="M200 118 Q260 38 320 118" fill="none" stroke="url(#m3g)" stroke-width="3" stroke-linecap="round" />
-                <circle cx="200" cy="118" r="5" fill="rgba(77,140,119,0.3)"/><circle cx="320" cy="118" r="4" fill="#4d8c77"/>
+                <circle cx="200" cy="118" r="5" fill="rgba(212,32,40,0.16)"/><circle cx="320" cy="118" r="4" fill="#d42028" opacity="0.55"/>
               </svg>
             </div>
             <h3>Без «ломания»</h3>
@@ -277,9 +368,9 @@
         </div>
         <div class="method-extra-viz" aria-hidden="true">
           <svg viewBox="0 0 900 110" class="flow-band" preserveAspectRatio="none">
-            <defs><linearGradient id="bandg" x1="0" x2="1"><stop offset="0" stop-color="rgba(77,140,119,0)"/><stop offset="0.5" stop-color="rgba(77,140,119,0.35)"/><stop offset="1" stop-color="rgba(77,140,119,0)"/></linearGradient></defs>
+            <defs><linearGradient id="bandg" x1="0" x2="1"><stop offset="0" stop-color="rgba(212,32,40,0)"/><stop offset="0.5" stop-color="rgba(212,32,40,0.12)"/><stop offset="1" stop-color="rgba(212,32,40,0)"/></linearGradient></defs>
             <path d="M0 58 Q220 18 450 58 T900 52" fill="none" stroke="url(#bandg)" stroke-width="3" />
-            <path d="M0 78 Q230 108 460 78 T900 82" fill="none" stroke="rgba(47,92,78,0.2)" stroke-width="1.5" />
+            <path d="M0 78 Q230 108 460 78 T900 82" fill="none" stroke="rgba(40,36,32,0.16)" stroke-width="1.5" />
           </svg>
         </div>
       </div>
@@ -293,27 +384,27 @@
         </div>
         <ul class="help-list help-list-asym">
           <li class="help-item">
-            <span class="help-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d8c77"/><stop offset="1" stop-color="#2f5c4e"/></linearGradient></defs><rect x="22" y="8" width="4" height="32" rx="2" fill="url(#h1)" opacity="0.9"/><circle cx="24" cy="14" r="4" fill="#5a8f7c" opacity="0.9"/><circle cx="24" cy="28" r="3.5" fill="#4d8c77" opacity="0.55"/><circle cx="24" cy="38" r="3" fill="#e2e8f0" opacity="0.35"/></svg></span>
+            <span class="help-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(212,32,40,0.65)"/><stop offset="1" stop-color="rgba(212,32,40,0.12)"/></linearGradient></defs><rect x="22" y="8" width="4" height="32" rx="2" fill="url(#h1)" opacity="0.9"/><circle cx="24" cy="14" r="4" fill="#d42028" opacity="0.72"/><circle cx="24" cy="28" r="3.5" fill="#d42028" opacity="0.45"/><circle cx="24" cy="38" r="3" fill="#e2e8f0" opacity="0.35"/></svg></span>
             <span class="help-zone">Спина и шея</span>
             <span class="help-desc">Скованность, «ком» между лопатками, тяжесть после экрана</span>
           </li>
           <li class="help-item">
-            <span class="help-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><radialGradient id="h2"><stop offset="0" stop-color="#5a8f7c"/><stop offset="1" stop-color="#4d8c77" stop-opacity="0"/></radialGradient></defs><circle cx="24" cy="22" r="14" fill="none" stroke="rgba(47,92,78,0.35)" stroke-width="2"/><circle cx="24" cy="22" r="6" fill="url(#h2)" opacity="0.85"/><ellipse cx="24" cy="36" rx="10" ry="4" fill="rgba(77,140,119,0.15)"/></svg></span>
+            <span class="help-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><radialGradient id="h2"><stop offset="0" stop-color="rgba(212,32,40,0.55)"/><stop offset="1" stop-color="rgba(212,32,40,0)" stop-opacity="0"/></radialGradient></defs><circle cx="24" cy="22" r="14" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><circle cx="24" cy="22" r="6" fill="url(#h2)" opacity="0.85"/><ellipse cx="24" cy="36" rx="10" ry="4" fill="rgba(212,32,40,0.08)"/></svg></span>
             <span class="help-zone">Голова</span>
             <span class="help-desc">Виски, шея, «гудение» к вечеру</span>
           </li>
           <li class="help-item">
-            <span class="help-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 30 Q16 14 24 30 T42 30" fill="none" stroke="rgba(77,140,119,0.5)" stroke-width="2"/><path d="M6 38 Q24 22 42 38" fill="none" stroke="rgba(77,140,119,0.65)" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+            <span class="help-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 30 Q16 14 24 30 T42 30" fill="none" stroke="rgba(212,32,40,0.35)" stroke-width="2"/><path d="M6 38 Q24 22 42 38" fill="none" stroke="rgba(212,32,40,0.45)" stroke-width="2.5" stroke-linecap="round"/></svg></span>
             <span class="help-zone">Стресс и тревожность</span>
             <span class="help-desc">Сжатие в груди, поверхностное дыхание, сложно выключиться</span>
           </li>
           <li class="help-item">
-            <span class="help-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="16" width="28" height="18" rx="4" fill="none" stroke="rgba(47,92,78,0.35)" stroke-width="2"/><rect x="14" y="22" width="8" height="8" rx="2" fill="#4d8c77" opacity="0.5"/><rect x="26" y="26" width="8" height="4" rx="1" fill="#5a8f7c" opacity="0.55"/></svg></span>
+            <span class="help-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="16" width="28" height="18" rx="4" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><rect x="14" y="22" width="8" height="8" rx="2" fill="#d42028" opacity="0.35"/><rect x="26" y="26" width="8" height="4" rx="1" fill="#d42028" opacity="0.28"/></svg></span>
             <span class="help-zone">Хроническая усталость</span>
             <span class="help-desc">Тяжесть без явной причины, «батарейка не держит»</span>
           </li>
           <li class="help-item">
-            <span class="help-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 8 C12 8 8 20 8 28 C8 38 16 42 24 42 C32 42 40 36 40 28 C40 18 34 8 24 8Z" fill="none" stroke="rgba(77,140,119,0.55)" stroke-width="2"/><circle cx="24" cy="26" r="6" fill="rgba(77,140,119,0.25)"/></svg></span>
+            <span class="help-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 8 C12 8 8 20 8 28 C8 38 16 42 24 42 C32 42 40 36 40 28 C40 18 34 8 24 8Z" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><circle cx="24" cy="26" r="6" fill="rgba(212,32,40,0.12)"/></svg></span>
             <span class="help-zone">Гормональные и женские состояния</span>
             <span class="help-desc">Таз и поясница в контексте цикла, при необходимости вместе с врачом</span>
           </li>
@@ -355,10 +446,10 @@
         <h2>Цены</h2>
         <p class="section-intro honest">Ориентиры по Москве. Итог, после выбора формата; фиксируем до визита.</p>
         <div class="price-deck">
-          <article class="price-card price-card--tilt"><div class="price-card-glow"></div><span class="price-badge">старт</span><h3>Первичный приём</h3><p class="price-meta">60–90 мин · картина и мягкая работа</p><p class="price-sum">7 000 – 12 000 ₽</p></article>
-          <article class="price-card price-card--tilt"><div class="price-card-glow"></div><span class="price-badge">продолжение</span><h3>Повторный сеанс</h3><p class="price-meta">Если мы знакомы и запрос локальный</p><p class="price-sum">5 000 – 9 000 ₽</p></article>
-          <article class="price-card price-card--tilt"><div class="price-card-glow"></div><span class="price-badge">ритм</span><h3>Биодинамика</h3><p class="price-meta">Нервная система и глубина присутствия</p><p class="price-sum">8 000 – 15 000 ₽</p></article>
-          <article class="price-card price-card--wide price-card--tilt"><div class="price-card-glow"></div><span class="price-badge">курс</span><h3>Пакет 5 сеансов</h3><p class="price-meta">Скидка 10–15% · количество не навязываю</p><p class="price-sum">индивидуально</p></article>
+          <a class="price-card price-card--tilt price-card--link" href="https://t.me/marina24071?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%9F%D0%B5%D1%80%D0%B2%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%B8%D1%91%D0%BC%C2%BB%20%287%20000%20%E2%80%93%2012%20000%20%E2%82%BD%29." target="_blank" rel="noopener noreferrer"><div class="price-card-glow"></div><span class="price-badge">старт</span><h3>Первичный приём</h3><p class="price-meta">60–90 мин · картина и мягкая работа</p><p class="price-sum">7 000 – 12 000 ₽</p><p class="price-cta-mini">Написать в Telegram по тарифу</p></a>
+          <a class="price-card price-card--tilt price-card--link" href="https://t.me/marina24071?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%9F%D0%BE%D0%B2%D1%82%D0%BE%D1%80%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B5%D0%B0%D0%BD%D1%81%C2%BB%20%285%20000%20%E2%80%93%209%20000%20%E2%82%BD%29." target="_blank" rel="noopener noreferrer"><div class="price-card-glow"></div><span class="price-badge">продолжение</span><h3>Повторный сеанс</h3><p class="price-meta">Если мы знакомы и запрос локальный</p><p class="price-sum">5 000 – 9 000 ₽</p><p class="price-cta-mini">Написать в Telegram по тарифу</p></a>
+          <a class="price-card price-card--tilt price-card--link" href="https://t.me/marina24071?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%91%D0%B8%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0%C2%BB%20%288%20000%20%E2%80%93%2015%20000%20%E2%82%BD%29." target="_blank" rel="noopener noreferrer"><div class="price-card-glow"></div><span class="price-badge">ритм</span><h3>Биодинамика</h3><p class="price-meta">Нервная система и глубина присутствия</p><p class="price-sum">8 000 – 15 000 ₽</p><p class="price-cta-mini">Написать в Telegram по тарифу</p></a>
+          <a class="price-card price-card--wide price-card--tilt price-card--link" href="https://t.me/marina24071?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20%C2%AB%D0%9F%D0%B0%D0%BA%D0%B5%D1%82%205%20%D1%81%D0%B5%D0%B0%D0%BD%D1%81%D0%BE%D0%B2%C2%BB%20%28%D1%81%D0%BA%D0%B8%D0%B4%D0%BA%D0%B0%2010%E2%80%9315%25%2C%20%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%29." target="_blank" rel="noopener noreferrer"><div class="price-card-glow"></div><span class="price-badge">курс</span><h3>Пакет 5 сеансов</h3><p class="price-meta">Скидка 10–15% · количество не навязываю</p><p class="price-sum">индивидуально</p><p class="price-cta-mini">Написать в Telegram по тарифу</p></a>
         </div>
         <p class="price-note">Матрица ниже помогает увидеть «запрос → формат»; навигатор уточняет старт под вас.</p>
       </div>
@@ -492,8 +583,10 @@
   </nav>
 
   <script src="js/space-canvas.js" defer></script>
+  <script src="js/liquid-parallax.js" defer></script>
   <script src="js/atmosphere.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/app-screens.js" defer></script>
+  <script type="module" src="js/hero-3d.js"></script>
 </body>
 </html>

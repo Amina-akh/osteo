@@ -3,21 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>osteo_vibe · соцсети — Reels и посты</title>
+  <title>osteo_vibe · соцсети – Reels и посты</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/glass-ui.css" />
   <style>
     :root {
-      --void: #e8eeea;
-      --bg: #f0f4f1;
-      --bg2: #f7faf8;
-      --text: #141c19;
-      --muted: rgba(40, 54, 48, 0.72);
-      --accent: #2f5c4e;
-      --accent-2: #4d8c77;
+      --bg: #f4efe6;
+      --bg2: #faf7f1;
+      --void: #ebe4d8;
+      --text: #1b1715;
+      --muted: rgba(40, 36, 32, 0.62);
+      --accent: #d42028;
+      --accent-2: rgba(40, 36, 32, 0.92);
+      --line: rgba(255, 255, 255, 0.42);
+      --line-2: rgba(255, 255, 255, 0.62);
       --radius: 22px;
-      --shadow: 0 4px 24px rgba(20, 32, 28, 0.07), 0 12px 48px rgba(20, 32, 28, 0.06);
+      --shadow: 0 16px 40px rgba(32, 24, 18, 0.05), 0 28px 64px rgba(32, 24, 18, 0.04);
       --font-body: "Onest", system-ui, sans-serif;
       --font-display: "Manrope", system-ui, sans-serif;
     }
@@ -28,8 +32,9 @@
       color: var(--text);
       background: var(--bg);
       background-image:
-        radial-gradient(120% 80% at 8% -15%, rgba(47, 92, 78, 0.08), transparent 55%),
-        radial-gradient(90% 65% at 100% 5%, rgba(77, 140, 119, 0.09), transparent 50%),
+        radial-gradient(120% 90% at 8% -15%, rgba(255, 255, 255, 0.85), transparent 52%),
+        radial-gradient(90% 65% at 102% 4%, rgba(250, 230, 216, 0.55), transparent 48%),
+        radial-gradient(75% 60% at 42% 108%, rgba(232, 220, 206, 0.55), transparent 55%),
         linear-gradient(180deg, var(--bg2) 0%, var(--bg) 45%, var(--void) 100%);
       min-height: 100vh;
       line-height: 1.65;
@@ -44,14 +49,14 @@
     header {
       margin-bottom: 2.25rem;
       padding-bottom: 1.75rem;
-      border-bottom: 1px solid rgba(28, 42, 38, 0.09);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
     }
     .eyebrow {
       font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent-2);
+      color: rgba(40, 36, 32, 0.55);
       margin: 0 0 0.5rem;
     }
     h1 {
@@ -60,13 +65,20 @@
       font-size: clamp(1.65rem, 4vw, 2.15rem);
       line-height: 1.15;
       margin: 0 0 0.65rem;
-      color: var(--accent);
+      color: rgba(40, 36, 32, 0.92);
     }
     .lead {
       margin: 0;
       max-width: 52ch;
       color: var(--muted);
       font-size: 1rem;
+    }
+    .sublead {
+      margin: -0.35rem 0 1.35rem;
+      max-width: 56ch;
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.6;
     }
     section {
       margin-top: 2.75rem;
@@ -75,7 +87,7 @@
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--accent);
+      color: rgba(40, 36, 32, 0.92);
       margin: 0 0 1.25rem;
     }
     .grid {
@@ -84,10 +96,12 @@
       gap: 2rem;
     }
     article.card {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.3);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      border: 1px solid rgba(28, 42, 38, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(18px) saturate(1.08);
+      -webkit-backdrop-filter: blur(18px) saturate(1.08);
       overflow: hidden;
       display: grid;
       grid-template-columns: minmax(140px, 200px) 1fr;
@@ -100,7 +114,7 @@
       .thumb-wrap { min-height: 200px; }
     }
     .thumb-wrap {
-      background: linear-gradient(145deg, rgba(47, 92, 78, 0.06), rgba(77, 140, 119, 0.1));
+      background: radial-gradient(120% 120% at 20% 0%, rgba(255, 255, 255, 0.55), rgba(250, 230, 216, 0.25) 52%, transparent 74%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -183,8 +197,9 @@
     }
     button.copy:hover { opacity: 0.92; transform: translateY(-1px); }
     button.copy.secondary {
-      background: rgba(47, 92, 78, 0.12);
-      color: var(--accent);
+      background: rgba(255, 255, 255, 0.36);
+      color: rgba(40, 36, 32, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.42);
     }
     button.copy:active { transform: translateY(0); }
     .hint {
@@ -193,8 +208,10 @@
       margin: 1.5rem 0 0;
       padding: 0.85rem 1rem;
       border-radius: 14px;
-      background: rgba(47, 92, 78, 0.06);
-      border: 1px solid rgba(28, 42, 38, 0.06);
+      background: rgba(255, 255, 255, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
   </style>
 </head>
@@ -203,25 +220,31 @@
     <header>
       <p class="eyebrow">Набор для публикаций</p>
       <h1>Reels и посты · osteo_vibe</h1>
-      <p class="lead">Обложки под форматы Instagram: Reels 1080×1920 (<code>reels/</code>), лента 1080×1350 (<code>posts/</code>) и узкие фото-карточки 612×1938 в соотношении <strong>6:19</strong> (<code>posts-619/</code>) — удобно как отдельный кадр или первый слайд карусели. Ниже — готовые тексты: скопируйте кнопкой или выделите блок.</p>
+      <p class="lead">Обложки под форматы Instagram: Reels 1080×1920 (<code>reels/</code>), лента 1080×1350 (<code>posts/</code> и <code>posts-editorial/</code>) и узкие фото-карточки 612×1938 в соотношении <strong>6:19</strong> (<code>posts-619/</code>) – удобно как отдельный кадр или первый слайд карусели. Ниже – готовые тексты: скопируйте кнопкой или выделите блок.</p>
     </header>
 
     <section aria-labelledby="reels-h">
-      <h2 id="reels-h">Reels — обложки и тексты</h2>
+      <h2 id="reels-h">Reels – обложки и тексты</h2>
       <div class="grid" id="reels-grid"></div>
     </section>
 
     <section aria-labelledby="posts-h">
-      <h2 id="posts-h">Посты в ленту — карточки и тексты</h2>
+      <h2 id="posts-h">Посты в ленту – карточки и тексты</h2>
       <div class="grid" id="posts-grid"></div>
     </section>
 
+    <section aria-labelledby="editorial-h">
+      <h2 id="editorial-h">Лента – editorial · 1080×1350</h2>
+      <p class="sublead">Спокойный градиент, рассеянный свет и аккуратная рамка; шрифт Charter + тёплая нейтральная палитра с красным акцентом. Пересборка: <code>python3 generate_posts_editorial.py</code> в папке <code>social/</code> → <code>posts-editorial/</code>.</p>
+      <div class="grid" id="editorial-grid"></div>
+    </section>
+
     <section aria-labelledby="posts619-h">
-      <h2 id="posts619-h">Фото 6:19 — «бьёт в ЦА» (тексты под пост)</h2>
+      <h2 id="posts619-h">Фото 6:19 – «бьёт в ЦА» (тексты под пост)</h2>
       <div class="grid" id="posts619-grid"></div>
     </section>
 
-    <p class="hint">Если на обложке обрезались края текста, откройте исходник из генератора или слегка сместите масштаб в редакторе — центральный кроп сделан под точные форматы площадки. Кадр 6:19 нестандартный: Instagram может добавить поля или кроп — при необходимости обложите фоном 4:5 в редакторе.</p>
+    <p class="hint">Если на обложке обрезались края текста, откройте исходник из генератора или слегка сместите масштаб в редакторе – центральный кроп сделан под точные форматы площадки. Кадр 6:19 нестандартный: Instagram может добавить поля или кроп – при необходимости обложите фоном 4:5 в редакторе.</p>
   </div>
 
   <script>
@@ -552,6 +575,121 @@
       }
     ];
 
+    const editorial = [
+      {
+        file: "posts-editorial/ed01-signal.png",
+        name: "ed01-signal.png",
+        caption: `Боль — не враг и не повод стыдиться «слабости». Это язык тела: что-то давно перегружено, защищено или не получило восстановления.
+
+Я не обещаю «вылечить всё одним постом», но в мягкой остеопатии мы учимся слышать этот сигнал без паники и без насилия над тканями.
+
+Если откликается — сохраните карточку. Запись osteo_vibe · Москва, ссылка в шапке профиля.
+
+#остеопатия #телознает #заботаосебе #мягкаяостеопатия #остеовайб`
+      },
+      {
+        file: "posts-editorial/ed02-pillars.png",
+        name: "ed02-pillars.png",
+        caption: `Как устроен сеанс, если коротко:
+
+1) Диалог — чтобы понять контекст, а не «лечить соцсеть».
+2) Мягкая оценка — без спешки и гонки за эффектом за 5 минут.
+3) Работа — в темпе, который телу сейчас можно выдержать.
+
+Формат живой: в разные дни тело отвечает по-разному — и это нормально.
+
+#приёмостеопата #москва #остеопат #мягкаяостеопатия #здоровье`
+      },
+      {
+        file: "posts-editorial/ed03-softness.png",
+        name: "ed03-softness.png",
+        caption: `Мягкость — не слабость. Это точность.
+
+Когда нервная система чувствует безопасность, ей легче отпустить лишнее напряжение. Когда её форсируют, она чаще удерживает «броню» ещё сильнее.
+
+Поэтому в osteo_vibe я держу ритм бережным: без рывков и геройства.
+
+#нервнаясистема #стресс #релакс #остеопатмосква #осознанноетело`
+      },
+      {
+        file: "posts-editorial/ed04-safety.png",
+        name: "ed04-safety.png",
+        caption: `Сначала безопасность — потом устойчивые изменения.
+
+В тревоге тело сжимается не «потому что вы плохо стараетесь», а потому что так устроена биология. Задача сеанса — не уговорить вас «просто расслабиться», а дать нервной системе опору через контакт и ритм.
+
+Если вы чувствительны к прикосновениям — напишите об этом до визита, подстроимся.
+
+#телознает #остеопатия #москва #заботаосебе #мягкаяостеопатия`
+      },
+      {
+        file: "posts-editorial/ed05-first.png",
+        name: "ed05-first.png",
+        caption: `На первый приём можно прийти без идеально выверенного запроса.
+
+Достаточно в двух словах: что беспокоит и как давно. Дальше разберём картину вместе — и подстроим работу под ваш день и ваш порог.
+
+Резких манипуляций ради «хруста» не будет.
+
+#первыйсеанс #остеопатмосква #запись #здоровье #остеовайб`
+      },
+      {
+        file: "posts-editorial/ed06-cta.png",
+        name: "ed06-cta.png",
+        caption: `Один шаг без перфекционизма: сообщение в директ или кнопка записи на сайте.
+
+Я отвечу с окнами и коротко объясню маршрут — что взять с собой и как обычно ощущается первый визит.
+
+osteo_vibe · Москва
+
+#записьнаприём #остеопат #москва #первыйвизит #заботаотеле`
+      },
+      {
+        file: "posts-editorial/ed07-myth.png",
+        name: "ed07-myth.png",
+        caption: `Миф: «Все терпят — и я должна».
+
+Правда: терпение к себе — да. А игнор сигнала месяцами часто превращается в более тяжёлые компенсации, плохой сон и раздражение на ровном месте.
+
+Мягкая остеопатия — один из способов разобрать это без давления на тело.
+
+#мифы #здоровье #заботаосебе #остеопатмосква #теломатерит`
+      },
+      {
+        file: "posts-editorial/ed08-memory.png",
+        name: "ed08-memory.png",
+        caption: `Тело помнит то, что голова уже не держит в фокусе: старую травму, привычную позу, фон стресса.
+
+Это не «магия» и не гипноз — это про то, как накапливается напряжение и как его можно поддержать в бережном темпе.
+
+Если тема про «память тела» откликается — отметьте человека, которому сейчас важно это услышать.
+
+#телознает #остеопатия #осознанность #москва #остеовайб`
+      },
+      {
+        file: "posts-editorial/ed09-screen.png",
+        name: "ed09-screen.png",
+        caption: `Экран реально нагружает шею и плечи — не из злого умысла, а из часов неподвижности и привычного положения головы.
+
+Замечать это уже забота. Мягкая работа с шеей и осанкой помогает вернуть ощущение лёгкости без таблетки «по умолчанию» каждый вечер.
+
+Диагноз из поста не ставлю — при острых симптомах важен врач; бережная помощь по тканям — рядом.
+
+#офис #удалёнка #шея #головнаяболь #остеопатмосква`
+      },
+      {
+        file: "posts-editorial/ed10-massage.png",
+        name: "ed10-massage.png",
+        caption: `Массаж и остеопатия — не соревнование «что круче».
+
+Массаж часто снимает следствие: усталость мышц, ощущение «камня». Остеопатия ищет логику перегруза и работает с балансом и ритмом тела мягко.
+
+Разные задачи — разные инструменты. Если вам близка бережность — загляните в профиль, там запись osteo_vibe.
+
+#массаж #остеопатия #здоровьеспины #москва #мягкаяостеопатия`
+      }
+    ];
+
     function render(items, containerId, type) {
       const el = document.getElementById(containerId);
       const imgClass = type === "reel" ? "reel" : type === "post619" ? "post-619" : "post";
@@ -599,11 +737,16 @@
     }
 
     function escapeHtml(s) {
-      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return s
+        .replaceAll("—", "–")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
     }
 
     render(reels, "reels-grid", "reel");
     render(posts, "posts-grid", "post");
+    render(editorial, "editorial-grid", "post");
     render(posts619, "posts619-grid", "post619");
   </script>
 </body>

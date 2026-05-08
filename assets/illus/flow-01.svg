@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280" fill="none">
+  <defs>
+    <linearGradient id="g" x1="60" y1="240" x2="660" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="rgba(212,32,40,0.22)"/>
+      <stop offset="0.55" stop-color="rgba(255,255,255,0.55)"/>
+      <stop offset="1" stop-color="rgba(40,36,32,0.12)"/>
+    </linearGradient>
+    <radialGradient id="r" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(520 88) rotate(120) scale(220 170)">
+      <stop stop-color="rgba(212,32,40,0.18)"/>
+      <stop offset="1" stop-color="rgba(212,32,40,0)"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="688" height="248" rx="26" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.55)"/>
+  <rect x="16" y="16" width="688" height="248" rx="26" fill="url(#r)"/>
+  <path d="M62 208 Q142 78 232 156 T410 126 T658 86" stroke="url(#g)" stroke-width="3.2" stroke-linecap="round" filter="url(#soft)"/>
+  <path d="M72 214 Q162 114 248 174 T416 138 T650 94" stroke="rgba(40,36,32,0.14)" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="232" cy="156" r="8" fill="rgba(212,32,40,0.35)"/>
+  <circle cx="410" cy="126" r="7" fill="rgba(212,32,40,0.28)"/>
+  <circle cx="658" cy="86" r="8" fill="rgba(212,32,40,0.32)"/>
+</svg>

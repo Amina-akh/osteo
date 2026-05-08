@@ -37,8 +37,8 @@
         parallax: 0.035 + Math.random() * 0.09,
         sp: 0.3 + Math.random() * 0.45,
         phase: Math.random() * Math.PI * 2,
-        // мягкие зелёно-серые блики под палитру сайта
-        hue: 138 + Math.random() * 32,
+        // тёплые нейтральные блики под красный акцент
+        hue: 18 + Math.random() * 26,
       });
     }
     for (var j = 0; j < 3; j++) {
@@ -58,9 +58,9 @@
     var x = b.x + Math.sin(t * b.sp + b.phase) * 48 + sx;
     var y = b.y + Math.cos(t * b.sp * 0.85 + b.phase * 0.5) * 36 + scroll * b.parallax * 0.28;
     var g = ctx.createRadialGradient(x, y, 0, x, y, b.r);
-    g.addColorStop(0, "hsla(" + b.hue + ", 42%, 52%, 0.14)");
-    g.addColorStop(0.42, "hsla(" + (b.hue + 8) + ", 36%, 48%, 0.06)");
-    g.addColorStop(1, "hsla(150, 20%, 97%, 0)");
+    g.addColorStop(0, "hsla(" + b.hue + ", 52%, 56%, 0.14)");
+    g.addColorStop(0.42, "hsla(" + (b.hue + 10) + ", 42%, 54%, 0.06)");
+    g.addColorStop(1, "hsla(32, 18%, 97%, 0)");
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.arc(x, y, b.r, 0, Math.PI * 2);
@@ -75,7 +75,7 @@
       if (x === -40) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = "rgba(60, 88, 78," + r.alpha + ")";
+    ctx.strokeStyle = "rgba(212, 32, 40," + (r.alpha * 0.65) + ")";
     ctx.lineWidth = 1.1;
     ctx.stroke();
   }
